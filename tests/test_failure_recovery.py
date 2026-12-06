@@ -180,7 +180,7 @@ def test_decorated_api_keeps_signatures_and_workplane_subclasses():
         pass
 
     assert "until" in inspect.signature(cq.Workplane.extrude).parameters
-    assert cq.Workplane.extrude.__doc__.startswith("\n        Use all un-extruded")
+    assert cq.Workplane.extrude.__doc__.lstrip().startswith("Use all un-extruded")
     wp = CustomWorkplane().rect(2, 3)
     with pytest.raises(Standard_ConstructionError):
         wp.extrude(0)

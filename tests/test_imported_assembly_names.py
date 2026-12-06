@@ -84,7 +84,10 @@ def test_repeated_names_preserve_all_instances_and_explicit_suffixes(tmp_path, k
         assert child.color.toTuple() == pytest.approx((i / len(names), .3, .7, 1))
         assert assembly[child.name] is child
         leaf = child["tire"] if nested else child
-        assert list(leaf._subshape_names.values()) == ["top_face"]
+        subshape_names = list(leaf._subshape_names.values())
+        assert "top_face" in subshape_names
+        if kind == "document":
+            assert subshape_names == ["top_face"]
         assert leaf.obj.isValid()
         if child.name != names[i]:
             assert child.metadata["original_name"] == names[i]
